@@ -3,6 +3,10 @@ import SwiftUI
 
 let biliPink = Color(red: 0.86, green: 0.24, blue: 0.43)
 struct RootView: View {
+  init(store: Store) {
+    self._store = Bindable(wrappedValue: store)
+  }
+
   @Bindable var store: Store
   @Environment(\.scenePhase) private var phase
   @FocusState private var searchFocused: Bool
