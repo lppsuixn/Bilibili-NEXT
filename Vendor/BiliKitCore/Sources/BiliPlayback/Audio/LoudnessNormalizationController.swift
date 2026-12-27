@@ -31,6 +31,7 @@ final class LoudnessNormalizationController {
         audioTracks: [SelectedPlaybackAudioTrack],
         enabled: Bool
     ) {
+        #if !(os(macOS) && arch(x86_64))
         guard #available(macOS 27.0, iOS 27.0, *),
             enabled,
             LoudnessNormalizationPolicy().needsAttenuation(audioTracks.map(\.track)),
@@ -45,6 +46,7 @@ final class LoudnessNormalizationController {
         self.item = item
         self.audioTracks = audioTracks.map(\.track)
         item.audioMix = tap.makeAudioMix()
+        #endif
     }
 
     /// item 就绪后开始跟随音轨选择，并按当前选择设定一次增益。

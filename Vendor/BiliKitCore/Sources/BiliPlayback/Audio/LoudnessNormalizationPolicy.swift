@@ -18,7 +18,11 @@ public struct LoudnessNormalizationPolicy: Sendable {
 
     /// 官方支持对 HLS 混音挂 `MTAudioProcessingTap` 的系统版本起才提供这项功能。
     public static var isSupported: Bool {
+        #if !(os(macOS) && arch(x86_64))
         if #available(macOS 27.0, iOS 27.0, *) { true } else { false }
+        #else
+        false
+        #endif
     }
 
     public init() {}

@@ -28,6 +28,7 @@ final class LoudnessProcessingTap: @unchecked Sendable {
         self.tap = tap
     }
 
+    #if !(os(macOS) && arch(x86_64))
     @available(macOS 27.0, iOS 27.0, *)
     static func make(initialGain: Float) -> LoudnessProcessingTap? {
         guard initialGain.isFinite, initialGain > 0,
@@ -80,6 +81,7 @@ final class LoudnessProcessingTap: @unchecked Sendable {
         mix.inputParameters = [parameters]
         return mix
     }
+    #endif
 
     func setTargetGain(_ gain: Float) {
         state.setTargetGain(gain)
