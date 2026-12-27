@@ -26,8 +26,8 @@ jobs:
           export MACOSX_DEPLOYMENT_TARGET=15.0
           sed -i '' -e 's/swift build -c release/swift build --arch x86_64 -c release/g' -e '/<key>SUFeedURL<\/key>/d' Scripts/build-app.sh
           zsh Scripts/build-app.sh
-          lipo -verify_arch x86_64 "$APP_DIR/Contents/MacOS/BiliGlass"
-          lipo -verify_arch x86_64 "$APP_DIR/Contents/Frameworks/Sparkle.framework/Sparkle"
+          lipo "$APP_DIR/Contents/MacOS/BiliGlass" -verify_arch x86_64
+          lipo "$APP_DIR/Contents/Frameworks/Sparkle.framework/Sparkle" -verify_arch x86_64
           vtool -show-build "$APP_DIR/Contents/MacOS/BiliGlass"
           ! plutil -extract SUFeedURL raw "$APP_DIR/Contents/Info.plist"
           ditto -c -k --keepParent "$APP_DIR" Bilibili-NEXT-Intel.zip
