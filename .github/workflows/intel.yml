@@ -1,16 +1,22 @@
 name: Build Intel Mac
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        type: choice
+        options: [macos-26-intel, macos-26]
+        default: macos-26-intel
 permissions:
   contents: read
 jobs:
   intel:
-    runs-on: macos-26
+    runs-on: ${{ inputs.runner }}
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - name: Cross-compile and verify Intel app
+      - name: Compile and verify Intel app
         env:
           SIGNING_IDENTITY: "-"
           APP_DIR: ${{ github.workspace }}/dist/Bilibili NEXT.app
